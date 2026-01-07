@@ -76,8 +76,15 @@ const Projects = () => {
   }
 
   return (
-    <section id="projects" className="py-24 md:py-32 lg:py-40 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-24 md:py-32 lg:py-40 bg-white relative overflow-hidden">
+      {/* Subtle ambient glow effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/3 right-1/4 w-[700px] h-[700px] bg-violet-300 rounded-full filter blur-[140px] opacity-[0.06]"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-[650px] h-[650px] bg-blue-300 rounded-full filter blur-[140px] opacity-[0.06]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-50/10 to-transparent"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           ref={ref}
           initial="hidden"
@@ -100,9 +107,11 @@ const Projects = () => {
               <motion.div
                 key={index}
                 variants={cardVariants}
-                whileHover={{ y: -10 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200/50"
+                whileHover={{ y: -8 }}
+                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200/60 relative group"
               >
+                {/* Subtle glow on hover */}
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500/0 via-indigo-500/0 to-purple-500/0 group-hover:from-blue-500/10 group-hover:via-indigo-500/10 group-hover:to-purple-500/10 rounded-2xl blur transition-all duration-500 -z-10"></div>
                 <div className="h-48 md:h-56 overflow-hidden">
                   <img
                     src={project.thumbnail}
@@ -142,14 +151,16 @@ const Projects = () => {
                     <a
                       href={project.github}
                       target="_blank"
-                      className="flex-1 text-center py-2 rounded-lg bg-gray-100 font-semibold"
+                      rel="noopener noreferrer"
+                      className="flex-1 text-center py-3 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200/60 text-gray-700 font-semibold transition-all duration-300 hover:shadow-md"
                     >
                       GitHub
                     </a>
                     <a
                       href={project.live}
                       target="_blank"
-                      className="flex-1 text-center py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold"
+                      rel="noopener noreferrer"
+                      className="flex-1 text-center py-3 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:shadow-lg transition-all duration-300 hover:from-blue-700 hover:to-indigo-700"
                     >
                       Live Demo
                     </a>

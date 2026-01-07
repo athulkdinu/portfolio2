@@ -74,9 +74,17 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-24 md:py-32 lg:py-40 bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/40"
+      className="py-24 md:py-32 lg:py-40 bg-white relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle ambient glow effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 right-1/4 w-[650px] h-[650px] bg-cyan-300 rounded-full filter blur-[130px] opacity-[0.07]"></div>
+        <div className="absolute bottom-1/4 left-1/4 w-[600px] h-[600px] bg-indigo-300 rounded-full filter blur-[130px] opacity-[0.07]"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-blue-300 rounded-full filter blur-[130px] opacity-[0.06]"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/15 via-transparent to-indigo-50/15"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           ref={ref}
           initial="hidden"
@@ -102,8 +110,10 @@ const Skills = () => {
               <motion.div
                 key={categoryIndex}
                 variants={categoryVariants}
-                className="bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200/50 hover:border-blue-300/50 hover:-translate-y-1"
+                className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200/60 hover:border-blue-200/60 hover:-translate-y-2 relative group"
               >
+                {/* Subtle glow on hover */}
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-400/0 to-indigo-400/0 group-hover:from-blue-400/8 group-hover:to-indigo-400/8 rounded-2xl blur transition-all duration-500 -z-10"></div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 pb-4 border-b-2 border-gray-200">
                   {category.title}
                 </h3>
@@ -112,8 +122,8 @@ const Skills = () => {
                     <motion.div
                       key={skillIndex}
                       variants={skillVariants}
-                      whileHover={{ scale: 1.05 }}
-                      className="flex flex-col items-center justify-center p-5 bg-gradient-to-br from-gray-50 to-blue-50/60 rounded-xl hover:from-blue-50 hover:to-indigo-50 transition-all duration-300 border border-gray-200/50 hover:border-blue-300 hover:shadow-md"
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      className="flex flex-col items-center justify-center p-5 bg-gradient-to-br from-gray-50/80 to-blue-50/40 rounded-xl hover:from-blue-50/90 hover:to-indigo-50/60 transition-all duration-300 border border-gray-200/60 hover:border-blue-200/80 hover:shadow-md backdrop-blur-sm"
                     >
                       <span className="text-4xl mb-3">{skill.icon}</span>
                       <span className="text-sm md:text-base font-semibold text-gray-800 text-center">

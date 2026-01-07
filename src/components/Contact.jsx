@@ -66,9 +66,17 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="py-24 md:py-32 lg:py-40 bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/40"
+      className="py-24 md:py-32 lg:py-40 bg-white relative overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle ambient glow effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-300 rounded-full filter blur-[150px] opacity-[0.07]"></div>
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-blue-300 rounded-full filter blur-[130px] opacity-[0.06]"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-[550px] h-[550px] bg-violet-300 rounded-full filter blur-[130px] opacity-[0.06]"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/20 via-transparent to-indigo-50/20"></div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           ref={ref}
           initial="hidden"
@@ -89,8 +97,10 @@ const Contact = () => {
 
           <motion.div
             variants={itemVariants}
-            className="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border border-gray-200/50"
+            className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-gray-200/60 relative"
           >
+            {/* Subtle ambient glow behind card */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-blue-400/5 via-indigo-400/5 to-purple-400/5 rounded-3xl blur-xl -z-10"></div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
               {contactMethods.map((method, index) => (
                 <motion.a
@@ -98,9 +108,9 @@ const Contact = () => {
                   href={method.href}
                   target={method.href.startsWith('http') ? '_blank' : undefined}
                   rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  whileHover={{ scale: 1.05, y: -4 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex flex-col items-center p-6 rounded-xl bg-gradient-to-br from-gray-50 to-blue-50/60 border border-gray-200/50 hover:border-blue-300 hover:shadow-lg transition-all"
+                  whileHover={{ scale: 1.03, y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="flex flex-col items-center p-6 rounded-xl bg-white/60 backdrop-blur-sm border border-gray-200/60 hover:border-blue-200/80 hover:bg-white/80 hover:shadow-md transition-all duration-300"
                 >
                   <div className="text-blue-600 mb-3">{method.icon}</div>
                   <h3 className="font-bold text-gray-900">{method.name}</h3>
@@ -111,9 +121,9 @@ const Contact = () => {
 
             <motion.a
               href="mailto:athulkdinu@gmail.com"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="mx-auto flex items-center justify-center px-10 py-4 text-lg font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-full shadow-lg hover:shadow-2xl transition-all w-full md:w-auto"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="mx-auto flex items-center justify-center px-10 py-4 text-lg font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-full shadow-md hover:shadow-lg transition-all duration-300 w-full md:w-auto hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700"
             >
               Send Email
             </motion.a>

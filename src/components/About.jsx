@@ -40,9 +40,16 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-24 md:py-32 lg:py-40 bg-white"
+      className="py-24 md:py-32 lg:py-40 bg-white relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle ambient glow effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/3 left-1/3 w-[700px] h-[700px] bg-indigo-300 rounded-full filter blur-[140px] opacity-[0.06]"></div>
+        <div className="absolute bottom-1/3 right-1/3 w-[600px] h-[600px] bg-blue-300 rounded-full filter blur-[140px] opacity-[0.06]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-50/10 to-transparent"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           ref={ref}
           initial="hidden"
@@ -64,7 +71,9 @@ const About = () => {
             variants={itemVariants}
             className="max-w-4xl mx-auto space-y-8"
           >
-            <div className="bg-gradient-to-br from-blue-50/60 via-indigo-50/40 to-purple-50/60 rounded-3xl p-8 md:p-12 lg:p-16 shadow-xl border border-gray-200/50 backdrop-blur-sm">
+            <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 lg:p-16 shadow-lg border border-gray-200/60 relative">
+              {/* Subtle ambient glow behind content */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-400/8 via-indigo-400/8 to-purple-400/8 rounded-3xl blur-xl -z-10"></div>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 max-w-3xl mx-auto">
                 I am a passionate MERN Stack Developer with a strong interest in building modern
                 and scalable web applications. I enjoy working on both frontend and backend

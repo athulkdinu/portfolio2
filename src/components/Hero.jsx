@@ -59,13 +59,16 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/30 relative overflow-hidden pt-20"
+      className="min-h-screen flex items-center justify-center bg-white relative overflow-hidden pt-20"
     >
-      {/* Background decoration */}
+      {/* Subtle ambient glow effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-4000"></div>
+        {/* Soft radial glows behind content */}
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-blue-400 rounded-full filter blur-[120px] opacity-[0.08] animate-blob"></div>
+        <div className="absolute top-1/2 right-1/4 w-[500px] h-[500px] bg-indigo-400 rounded-full filter blur-[120px] opacity-[0.08] animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-1/4 left-1/2 w-[550px] h-[550px] bg-violet-400 rounded-full filter blur-[120px] opacity-[0.08] animate-blob animation-delay-4000"></div>
+        {/* Subtle gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/20 via-transparent to-indigo-50/20"></div>
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 py-20">
@@ -132,19 +135,19 @@ const Hero = () => {
               className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8"
             >
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={scrollToProjects}
-                className="inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-full transition-all duration-300 shadow-lg hover:shadow-2xl w-full sm:w-auto"
+                className="inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-full transition-all duration-300 shadow-md hover:shadow-lg w-full sm:w-auto hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700"
               >
                 View Projects
               </motion.button>
 
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={downloadResume}
-                className="inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-semibold text-gray-700 bg-white border-2 border-gray-300 rounded-full hover:border-blue-400 hover:text-blue-600 transition-all duration-300 shadow-md hover:shadow-xl w-full sm:w-auto"
+                className="inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-semibold text-gray-700 bg-white/90 backdrop-blur-sm border-2 border-gray-200/60 rounded-full hover:border-blue-300/80 hover:text-blue-600 transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto"
               >
                 Download Resume
               </motion.button>
